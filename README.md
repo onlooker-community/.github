@@ -1,34 +1,25 @@
-# Title (human readable)
+# onlooker-community/.github
 
-Relevant status badges from workflows, versioning, license, tools, etc.
+Organization-wide defaults for [Onlooker Community](https://github.com/onlooker-community).
 
-Short description explaining what the repo contains, how it works, and why you would need it.
+GitHub uses the files here for any repository in the organization that doesn't ship its own copy. A repository with its own `CONTRIBUTING.md`, `SECURITY.md`, or issue templates (as [ecosystem](https://github.com/onlooker-community/ecosystem) has) overrides the version here.
 
-## Requirements
+## What's here
 
-Explain the requirements for using the repo
+| Path | Used for |
+|------|----------|
+| [`profile/README.md`](./profile/README.md) | The organization's profile page at github.com/onlooker-community |
+| [`CONTRIBUTING.md`](./CONTRIBUTING.md) | Default contributing guide |
+| [`SECURITY.md`](./SECURITY.md) | Default security policy |
+| [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md) | Default code of conduct |
+| [`ISSUE_TEMPLATE/`](./ISSUE_TEMPLATE) | Default issue templates |
+| [`pull_request_template.md`](./pull_request_template.md) | Default pull request template |
+| [`workflow-templates/`](./workflow-templates) | Starter workflows |
 
-## Installation
+## Changing these files
 
-Explain which steps have to be performed for installation
-
-## Usage
-
-Explain how to use after installation
-
-## Documentation
-
-Link to relevant documentation and next steps that have to be taken.
-
-## Support
-
-If you have a feature request, or have spotted a bug or a technical problem, create a GitHub issue using the relevant template.
-
-
-## Contributing
-
-Interested in contributing? You're amazing, thank you :prayer:, find out more in our [contribution guidelines](./CONTRIBUTING.md)
+A change here affects every repository that relies on the default, so check which repositories that is before you change a file. Every change goes through a pull request; see [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ## License
 
-MIT license. For more information, see the [LICENSE file](./LICENSE)
+[MIT](./LICENSE)

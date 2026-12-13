@@ -1,44 +1,47 @@
-# Security Policy
+# Security policy
 
-## Project Status
+Onlooker is early-stage and maintained by one person. We take security reports seriously, but there is no on-call rotation, so expect a reply in days rather than hours.
 
-Onlooker is currently an early-stage open source project maintained in limited spare time. We take security seriously but want to be honest about our capacity to respond.
+This is the default policy for repositories in `onlooker-community`. A repository with its own `SECURITY.md` replaces this one; [ecosystem's](https://github.com/onlooker-community/ecosystem/blob/main/SECURITY.md) covers plugin-specific scope.
 
 ---
 
-## Reporting a Vulnerability
+## Reporting a vulnerability
 
-**Do not open a public GitHub issue for security vulnerabilities.**
+Please don't open a public issue, pull request, or discussion for a vulnerability.
 
-Email **security@onlooker.dev** with:
-- Which repository and component is affected
-- A description of the vulnerability
-- Steps to reproduce if you have them
-- Your assessment of severity
+Report it privately through GitHub instead. In the affected repository, open the **Security** tab and choose **Report a vulnerability**. For example: [ecosystem](https://github.com/onlooker-community/ecosystem/security/advisories/new).
 
-We will acknowledge receipt as soon as we can and work on a fix based on severity. We do not have formal SLAs at this stage — critical issues affecting user data will be prioritized, lower severity issues will be addressed as time allows.
+A useful report includes:
+
+- the repository, component, and version affected
+- what an attacker controls, such as a fetched page, a file, a prompt, or a request
+- the steps or input that reproduce it, and what happens as a result
+- how severe you think it is
+
+We'll acknowledge the report, keep you updated while we work on a fix, and credit you in the advisory unless you'd rather we didn't.
 
 ---
 
 ## Scope
 
-Most relevant to report:
+The most important things to report:
 
-- The Onlooker daemon — anything affecting local data, the sync transport, or config handling
-- The sync API (`api.onlooker.dev`) — authentication, account data isolation
-- Marketplace plugins — anything that could cause unexpected code execution or data exfiltration from a developer's machine
-- Prompt injection bypasses in Warden
+- **Plugins** ([ecosystem](https://github.com/onlooker-community/ecosystem)): untrusted content that makes a hook run commands, write files, or send data it shouldn't. A safety gate that crafted input can bypass. Session content or secrets written outside `$ONLOOKER_DIR` or sent off the machine.
+- **The hosted app and API** ([onlooker](https://github.com/onlooker-community/onlooker), `app.onlooker.dev`, `api.onlooker.dev`): authentication, isolation between accounts, and anything that exposes session summaries or private lessons.
+- **Public lessons**: a lesson served publicly that carries an injected instruction, a secret, or a deliberately misleading claim.
+- **The CLI and the Homebrew formula**: anything that runs unexpected code on install or upgrade.
 
-Less urgent (still welcome, just lower priority):
+Lower priority, but still welcome:
 
-- Theoretical vulnerabilities without a practical exploit path
-- Issues in third-party dependencies (report upstream; let us know if it affects us directly)
-- Issues that require physical access to a developer's machine
+- Theoretical issues without a practical exploit path.
+- Vulnerabilities in third-party dependencies. Report those upstream, and tell us if one affects us directly.
+- Anything that requires an attacker who can already run code as your user.
+
+Behavior of Claude Code itself, or of the model, should be reported to Anthropic.
 
 ---
 
-## Privacy Note
+## Supported versions
 
-The daemon handles developer session telemetry. `redact_content = true` in the config strips prompt content before events leave your machine. The sync server forwards events to your account without storing content beyond what's needed for delivery.
-
-If you discover something that could expose developer session data or prompt content, that's the highest priority thing to report.
+Fixes land in the latest release of the affected component. Older releases are not patched.
