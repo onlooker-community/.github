@@ -1,0 +1,39 @@
+# Opens and updates a release PR from Conventional Commit titles, then tags
+# and creates the GitHub release when that PR merges.
+#
+# It also needs release-please-config.json and .release-please-manifest.json
+# at the repository root. See https://github.com/googleapis/release-please.
+name: Release Please
+
+on:
+  push:
+    branches:
+      - $default-branch
+
+# release-please writes through the app token below, not GITHUB_TOKEN, so the
+# workflow's own token needs nothing beyond read.
+permissions:
+  contents: read
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    steps:
+      # A pull request opened with GITHUB_TOKEN doesn't start workflows on its
+      # own, so the release PR's CI would wait for a person to approve it and
+      # auto-merge could never act. A GitHub App token isn't GITHUB_TOKEN, so
+      # the release PR runs CI like any other. Unlike a personal access token,
+      # it doesn't expire or make every release look authored by a person.
+      #
+      # The app needs Contents and Pull requests read/write on this repository.
+      # Set RELEASE_APP_CLIENT_ID as a variable and RELEASE_APP_PRIVATE_KEY as
+      # a secret.
+      - uses: actions/create-github-app-token@v3
+        id: app-token
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+
+      - uses: googleapis/release-please-action@v4
+        with:
+          token: ${{ steps.app-token.outputs.token }}

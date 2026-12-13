@@ -1,0 +1,69 @@
+# CI for a Node package. It ends in the one status check the org's
+# `Require CI` ruleset requires on the default branch: "All checks passed".
+# Keep that job's `name:` exactly as it is - the ruleset matches on the string.
+#
+# Each `npm run --if-present` step is skipped quietly when package.json has no
+# script of that name, so this works unchanged for packages without a lint or
+# typecheck step. `npm test` is not optional.
+#
+# Using pnpm? Install it after setup-node (`npm install -g pnpm@<version>`, as
+# onlooker does) and swap `npm ci` / `npm run` for `pnpm install
+# --frozen-lockfile` / `pnpm run`. `package-manager-cache: false` stops
+# setup-node from looking for a pnpm it has not been given yet.
+name: CI
+
+on:
+  pull_request:
+    branches:
+      - $default-branch
+  push:
+    branches:
+      - $default-branch
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: "22"
+
+jobs:
+  check:
+    name: Lint, typecheck, build and test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          package-manager-cache: false
+
+      - run: npm ci
+      - run: npm run --if-present lint
+      - run: npm run --if-present typecheck
+      - run: npm run --if-present build
+      - run: npm test
+
+  # Add new jobs to `needs` so the gate waits for them. A skipped job passes;
+  # a failed or canceled one does not.
+  required:
+    name: All checks passed
+    if: always()
+    needs: [check]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check results
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          for result in $RESULTS; do
+            case "$result" in
+              success|skipped) ;;
+              *) echo "A required job finished with: $result"; exit 1 ;;
+            esac
+          done
+          echo "All required jobs passed."

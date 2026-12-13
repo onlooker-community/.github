@@ -1,0 +1,6 @@
+{
+  "name": "Onlooker CI gate",
+  "description": "Placeholder \"All checks passed\" check for repositories with no automated checks yet, so the org ruleset does not leave pull requests pending.",
+  "iconName": "octicon check-circle",
+  "categories": ["Continuous integration"]
+}

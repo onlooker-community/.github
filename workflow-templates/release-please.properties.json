@@ -1,0 +1,6 @@
+{
+  "name": "Onlooker release-please",
+  "description": "Open and update release pull requests with release-please, using the org's GitHub App token so CI runs on them.",
+  "iconName": "octicon tag",
+  "categories": ["Automation"]
+}
