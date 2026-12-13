@@ -18,13 +18,11 @@ labels: enhancement
 
 ## Which component does this affect
 
-- [ ] Onlooker daemon
-- [ ] A specific marketplace plugin (which one?):
-- [ ] The canonical event schema
-- [ ] An adapter (which one?):
-- [ ] Meridian (Waypoint / Scout / Beacon)
-- [ ] The web platform
-- [ ] Documentation
+- [ ] A plugin in `ecosystem` (which one?):
+- [ ] The event schema (`@onlooker-community/schema`)
+- [ ] The web app (app.onlooker.dev) or its API
+- [ ] The `onlooker` CLI
+- [ ] Documentation (docs.onlooker.dev)
 - [ ] Other:
 
 ## Additional context

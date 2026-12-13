@@ -6,7 +6,7 @@ labels: bug
 
 ## What happened
 
-<!-- A clear description of the bug. What did you expect? What did you get? -->
+<!-- What did you expect, and what did you get instead? -->
 
 ## Steps to reproduce
 
@@ -16,19 +16,19 @@ labels: bug
 
 ## Environment
 
+- Component and version (for example: `onlooker` CLI 2.23.0, `@onlooker-community/schema` 1.4.0, app.onlooker.dev):
 - OS and version:
-- Component and version (e.g. onlooker daemon v1.2.3, sentinel plugin v0.4.1):
-- Runtime (e.g. Claude Code version):
-- Installation method (brew, binary, npm, etc):
+- Claude Code version, if it's involved:
+- Installation method (Homebrew, npm, `/plugin`, ...):
 
-## Relevant out
+## Relevant output
 
-<!-- Error messages, stack traces, log output. Use code blocks. -->
+<!-- Error messages, stack traces, log output. Remove secrets and private session content first. -->
 
-```
+```text
 paste here
 ```
 
 ## Additional context
 
-<!-- Anything else that might help — config file (redact tokens), related issues, etc. -->
+<!-- Anything else that might help, such as a related issue or a config file with tokens removed. -->

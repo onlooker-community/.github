@@ -6,10 +6,10 @@ labels: schema-change
 
 <!-- 
   Schema changes have the widest blast radius in the ecosystem.
-  Every consumer of @onlooker-community/schema — the daemon, all adapters,
-  all plugins that write events — is affected.
+  Every consumer of @onlooker-community/schema is affected: the ecosystem
+  plugins that emit events, and everything that reads the event log.
   
-  Read the schema change section in CONTRIBUTING.md before proceeding.
+  Read the versioning policy in the schema README before proceeding.
 -->
 
 ## What change is needed
@@ -22,28 +22,23 @@ labels: schema-change
 
 ## Is this additive or breaking?
 
-- [ ] **Additive** — adds new optional fields or new event types (minor version bump)
-- [ ] **Breaking** — removes fields, changes types, renames event types (major version bump + deprecation window)
+- [ ] **Additive**: a new event type, a new optional payload field, or a relaxed enum (minor release)
+- [ ] **Breaking**: removes an event type, makes an optional field required, tightens an enum, or changes `additionalProperties` (major release, bumps `schema_version`)
 
 ## Affected consumers
 
 <!-- Which repos and packages will need to be updated? -->
 
-- [ ] `onlooker` daemon (normalizer)
-- [ ] `adapter-sdk` (base types)
-- [ ] `adapter-claude-code`
-- [ ] `adapter-cursor`
-- [ ] Marketplace plugins (list which):
-- [ ] Meridian
-- [ ] `app` (sync API, platform dashboard, knowledge graph)
-- [ ] Meridian
+- [ ] `ecosystem` plugins (list which):
+- [ ] `onlooker` (app, API, or CLI)
+- [ ] Other:
 
 ## Migration plan (for breaking changes)
 
 <!-- 
   How will existing consumers be migrated?
   What is the proposed deprecation timeline?
-  How will the daemon handle events from both the old and new schema version simultaneously?
+  How will readers handle events from both the old and new schema_version at once?
 -->
 
 ## Proposed schema diff

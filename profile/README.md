@@ -1,75 +1,66 @@
 # Onlooker Community
 
-Observability and intelligence infrastructure for AI-assisted development.
+Observability, memory, and quality gates for AI-assisted development. Know what your agents are doing, and learn from what goes wrong.
+
+Onlooker is early and maintained by one person. What's below is what exists today.
 
 ---
 
-## What We Build
+## What we build
 
-**[Onlooker](https://github.com/onlooker-community/onlooker)** — the background daemon that watches your AI development sessions, buffers telemetry locally, and syncs to your account. The spine of the ecosystem.
+**[ecosystem](https://github.com/onlooker-community/ecosystem)**: a Claude Code plugin marketplace. A shared event substrate plus plugins for session memory (archivist, librarian, historian), quality gates (tribunal, inspector, assayer), safety gates (warden, customs, compass), cost tracking (governor, bursar), and provenance (lineage). Plugins write to one schema-validated event log and never call each other directly.
 
-**[Marketplace](https://github.com/onlooker-community/marketplace)** — the official plugin marketplace. Safety gates, quality judges, session memory, cost tracking, regression testing, and more. Currently Claude Code native, expanding to all major runtimes.
+**[schema](https://github.com/onlooker-community/schema)**: the canonical event schema, published to npm as `@onlooker-community/schema` and served at `schema.onlooker.dev`. It is the contract between plugins and everything that reads their events.
 
-**[Meridian](https://github.com/onlooker-community/meridian)** — the intelligence layer. Waypoint recovers learning signal from agent failures. Scout makes session context visible and manipulable. Beacon monitors production agents. The Playbook accumulates organizational knowledge from both.
-
-**[Schema](https://github.com/onlooker-community/schema)** — the canonical event schema. The contract between runtimes, plugins, and the daemon.
+**[onlooker](https://github.com/onlooker-community/onlooker)**: the hosted side. It includes the site at [onlooker.dev](https://onlooker.dev), the app at [app.onlooker.dev](https://app.onlooker.dev), its API, and the `onlooker` CLI, which pushes approved lessons from your machine to your account.
 
 ---
 
-## Getting Started
+## Getting started
 
-```bash
-# Install the daemon
-brew install onlooker-community/tap/onlooker
+Add the marketplace in Claude Code, install the substrate first, then the plugins you want:
 
-# Link to your account
-onlooker link
-
-# Start watching
-onlooker daemon
+```text
+/plugin marketplace add onlooker-community/ecosystem
+/plugin install ecosystem@onlooker-community
+/plugin install inspector@onlooker-community
 ```
 
-Then install plugins from the marketplace in Claude Code:
+Before you install anything, read [what each plugin stores and sends to a model](https://github.com/onlooker-community/ecosystem/blob/main/docs/data-and-cost.md).
+
+The CLI is optional and installs through Homebrew:
 
 ```bash
-/plugin marketplace add onlooker-community/marketplace
-/plugin install onlooker@onlooker-marketplace
-/plugin install sentinel@onlooker-marketplace
-/plugin install tribunal@onlooker-marketplace
+brew tap onlooker-community/tap
+brew trust onlooker-community/tap
+brew install onlooker
 ```
 
-Full documentation at [docs.onlooker.dev](https://docs.onlooker.dev).
+The rest of the documentation is at [docs.onlooker.dev](https://docs.onlooker.dev).
 
 ---
 
 ## Repositories
 
-| Repo | Description |
-|------|-------------|
-| [onlooker](https://github.com/onlooker-community/onlooker) | Background daemon — telemetry collection and sync |
-| [website](https://github.com/onlooker-community/website) | The website at onlooker.dev |
-| [marketplace](https://github.com/onlooker-community/marketplace) | Official plugin marketplace |
-| [meridian](https://github.com/onlooker-community/meridian) | Agent intelligence suite — Waypoint, Scout, Beacon |
-| [schema](https://github.com/onlooker-community/schema) | Canonical event schema |
-| [adapter-sdk](https://github.com/onlooker-community/adapter-sdk) | Runtime adapter interface and utilities |
-| [adapter-claude-code](https://github.com/onlooker-community/adapter-claude-code) | Claude Code runtime adapter |
-| [adapter-cursor](https://github.com/onlooker-community/adapter-cursor) | Cursor runtime adapter |
-| [app](https://app.onlooker.dev) | Web platform — app.onlooker.dev |
-| [docs](https://github.com/onlooker-community/docs) | Documentation — docs.onlooker.dev |
-| [homebrew-tap](https://github.com/onlooker-community/homebrew-tap) | Homebrew tap for binary distribution |
+| Repository | What it is |
+|------------|------------|
+| [ecosystem](https://github.com/onlooker-community/ecosystem) | Claude Code plugin marketplace: the event substrate and its plugins |
+| [schema](https://github.com/onlooker-community/schema) | Canonical event schema (`@onlooker-community/schema`) |
+| [onlooker](https://github.com/onlooker-community/onlooker) | Website, web app, API, CLI, and the `@onlooker-community/lesson-contract` package |
+| [docs](https://github.com/onlooker-community/docs) | Source for [docs.onlooker.dev](https://docs.onlooker.dev) |
+| [homebrew-tap](https://github.com/onlooker-community/homebrew-tap) | Homebrew formula for the `onlooker` CLI |
+| [onlooker.nvim](https://github.com/onlooker-community/onlooker.nvim) | Neovim integration (early) |
 
 ---
 
 ## Contributing
 
-Read [CONTRIBUTING.md](https://github.com/onlooker-community/.github/blob/main/CONTRIBUTING.md) before opening a pull request.
+Start with [CONTRIBUTING.md](https://github.com/onlooker-community/.github/blob/main/CONTRIBUTING.md). Contributors are expected to follow the [Code of Conduct](https://github.com/onlooker-community/.github/blob/main/CODE_OF_CONDUCT.md).
 
-All contributors must follow our [Code of Conduct](https://github.com/onlooker-community/.github/blob/main/CODE_OF_CONDUCT.md).
-
-Security vulnerabilities: see [SECURITY.md](https://github.com/onlooker-community/.github/blob/main/SECURITY.md).
+If you've found a vulnerability, follow [SECURITY.md](https://github.com/onlooker-community/.github/blob/main/SECURITY.md) rather than opening an issue.
 
 ---
 
 ## License
 
-All repositories under this organization are licensed under the [Blue Oak Model License 1.0.0](https://blueoakcouncil.org/license/1.0.0) unless otherwise noted.
+Each repository carries its own license. `ecosystem`, `onlooker`, and `docs` are MIT-licensed.
