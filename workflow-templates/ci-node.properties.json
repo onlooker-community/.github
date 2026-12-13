@@ -1,0 +1,7 @@
+{
+  "name": "Onlooker Node CI",
+  "description": "Lint, typecheck, build and test a Node package, ending in the \"All checks passed\" check the org ruleset requires.",
+  "iconName": "octicon check-circle",
+  "categories": ["Continuous integration", "JavaScript", "TypeScript"],
+  "filePatterns": ["package.json$"]
+}

@@ -1,0 +1,31 @@
+# The org's `Require CI` ruleset requires one status check on the default
+# branch: "All checks passed". A repository with no automated checks yet still
+# needs that context to report, or every pull request waits on it forever.
+#
+# It is also what makes "enable auto-merge" work. GitHub only offers the button
+# when a pull request is still waiting on something; with no required check
+# and no required approvals, a PR is mergeable the moment it opens.
+#
+# When real checks arrive, add them as jobs and list them in `needs` on this
+# one - or switch to the Node CI template, which ends in the same gate.
+# Keep the `name:` exactly as it is - the ruleset matches on that string.
+name: CI
+
+on:
+  pull_request:
+    branches:
+      - $default-branch
+  push:
+    branches:
+      - $default-branch
+
+permissions:
+  contents: read
+
+jobs:
+  required:
+    name: All checks passed
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check results
+        run: echo "No automated checks are defined for this repository yet."

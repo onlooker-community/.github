@@ -1,0 +1,7 @@
+{
+  "name": "Onlooker dependency scan",
+  "description": "Review new dependencies on pull requests and run a weekly npm audit, failing on high-severity advisories.",
+  "iconName": "octicon shield",
+  "categories": ["Code scanning", "JavaScript", "TypeScript"],
+  "filePatterns": ["package.json$"]
+}
