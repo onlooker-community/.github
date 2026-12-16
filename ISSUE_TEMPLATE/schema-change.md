@@ -9,7 +9,8 @@ labels: schema-change
   Every consumer of @onlooker-community/schema is affected: the ecosystem
   plugins that emit events, and everything that reads the event log.
   
-  Read the versioning policy in the schema README before proceeding.
+  Read the versioning policy in the schema README before proceeding:
+  https://github.com/onlooker-community/onlooker/tree/main/packages/schema
 -->
 
 ## What change is needed
