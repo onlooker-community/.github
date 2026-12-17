@@ -12,7 +12,7 @@ If you've found a vulnerability, don't open an issue. Follow [SECURITY.md](./SEC
 
 **New features, new plugins, or anything that changes behavior people rely on:** open an issue first and describe what you want to build, so we can confirm it fits before you spend time on it.
 
-**Changes to the event schema:** open an issue in [schema](https://github.com/onlooker-community/schema) first. Every plugin and every reader of the event log depends on it (see below).
+**Changes to the event schema:** open an issue in [onlooker](https://github.com/onlooker-community/onlooker) first, where the schema lives at `packages/schema`. Every plugin and every reader of the event log depends on it (see below).
 
 Onlooker is maintained by one person, so reviews can take a few days.
 
@@ -24,9 +24,9 @@ Onlooker is maintained by one person, so reviews can take a few days.
 
 Plugins live in [ecosystem](https://github.com/onlooker-community/ecosystem) under `plugins/`, and that repository's [CONTRIBUTING.md](https://github.com/onlooker-community/ecosystem/blob/main/CONTRIBUTING.md) covers setup, conventions, and how to add one. In short: hooks are bash, events go through the shared emitter, and each plugin is released on its own.
 
-### `schema`: the event schema
+### `onlooker/packages/schema`: the event schema
 
-[`@onlooker-community/schema`](https://github.com/onlooker-community/schema) is the contract between every plugin and everything that reads their events. Its versioning policy:
+[`@onlooker-community/schema`](https://github.com/onlooker-community/onlooker/tree/main/packages/schema) is the contract between every plugin and everything that reads their events. It lives in the onlooker monorepo, which publishes it to npm and serves it at `schema.onlooker.dev`; the old [schema](https://github.com/onlooker-community/schema) repository is kept only for its history. Its versioning policy:
 
 - Adding an event type, adding an optional payload field, or relaxing an enum is a **minor** release.
 - Removing an event type, making an optional field required, tightening an enum, or changing `additionalProperties` is a **major** release, and it bumps `schema_version`.

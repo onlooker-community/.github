@@ -10,9 +10,9 @@ Onlooker is early and maintained by one person. What's below is what exists toda
 
 **[ecosystem](https://github.com/onlooker-community/ecosystem)**: a Claude Code plugin marketplace. A shared event substrate plus plugins for session memory (archivist, librarian, historian), quality gates (tribunal, inspector, assayer), safety gates (warden, customs, compass), cost tracking (governor, bursar), and provenance (lineage). Plugins write to one schema-validated event log and never call each other directly.
 
-**[schema](https://github.com/onlooker-community/schema)**: the canonical event schema, published to npm as `@onlooker-community/schema` and served at `schema.onlooker.dev`. It is the contract between plugins and everything that reads their events.
-
 **[onlooker](https://github.com/onlooker-community/onlooker)**: the hosted side. It includes the site at [onlooker.dev](https://onlooker.dev), the app at [app.onlooker.dev](https://app.onlooker.dev), its API, and the `onlooker` CLI, which pushes approved lessons from your machine to your account.
+
+It also holds the canonical event schema, [`packages/schema`](https://github.com/onlooker-community/onlooker/tree/main/packages/schema), published to npm as `@onlooker-community/schema` and served at `schema.onlooker.dev`. It is the contract between plugins and everything that reads their events.
 
 ---
 
@@ -45,8 +45,7 @@ The rest of the documentation is at [docs.onlooker.dev](https://docs.onlooker.de
 | Repository | What it is |
 |------------|------------|
 | [ecosystem](https://github.com/onlooker-community/ecosystem) | Claude Code plugin marketplace: the event substrate and its plugins |
-| [schema](https://github.com/onlooker-community/schema) | Canonical event schema (`@onlooker-community/schema`) |
-| [onlooker](https://github.com/onlooker-community/onlooker) | Website, web app, API, CLI, and the `@onlooker-community/lesson-contract` package |
+| [onlooker](https://github.com/onlooker-community/onlooker) | Website, web app, API, CLI, and the `@onlooker-community/schema` and `@onlooker-community/lesson-contract` packages |
 | [docs](https://github.com/onlooker-community/docs) | Source for [docs.onlooker.dev](https://docs.onlooker.dev) |
 | [homebrew-tap](https://github.com/onlooker-community/homebrew-tap) | Homebrew formula for the `onlooker` CLI |
 | [onlooker.nvim](https://github.com/onlooker-community/onlooker.nvim) | Neovim integration (early) |
